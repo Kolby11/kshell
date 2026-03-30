@@ -13,6 +13,8 @@ Singleton {
     property QtObject rounding
     property QtObject font
     property QtObject sizes
+    property QtObject spacing
+    property QtObject padding
     property string syntaxHighlightingTheme
 
     // Transparency. The quadratic functions were derived from analysis of hand-picked transparency values.
@@ -398,6 +400,21 @@ Singleton {
         property real wallpaperSelectorHeight: 690
         property real wallpaperSelectorItemMargins: 8
         property real wallpaperSelectorItemPadding: 6
+    }
+
+    spacing: QtObject {
+        property int small: 4
+        property int normal: 8
+        property int large: 16
+        property int larger: 24
+    }
+
+    padding: QtObject {
+        property int smaller: 4
+        property int small: 8
+        property int normal: 12
+        property int large: 16
+        property int larger: 20
     }
 
     syntaxHighlightingTheme: root.m3colors.darkmode ? "Monokai" : "ayu Light"

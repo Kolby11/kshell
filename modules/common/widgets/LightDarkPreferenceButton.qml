@@ -4,7 +4,6 @@ import qs.modules.common.widgets
 import qs.modules.common.functions
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 
 RippleButton {
     id: lightDarkButtonRoot
@@ -17,7 +16,7 @@ RippleButton {
     colBackground: Appearance.colors.colLayer2
     toggled: Appearance.m3colors.darkmode === dark
     onClicked: {
-        Quickshell.execDetached(["bash", "-c", `${Directories.wallpaperSwitchScriptPath} --mode ${dark ? "dark" : "light"} --noswitch`])
+        Wallpapers.switchMode(dark)
     }
     contentItem: Item {
         anchors.centerIn: parent

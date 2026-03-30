@@ -99,8 +99,10 @@ RippleButton {
         anchors.rightMargin: root.horizontalMargin
     }
 
+    signal launched()
+
     onClicked: {
-        GlobalStates.overviewOpen = false
+        root.launched()
         root.itemExecute()
     }
     Keys.onPressed: (event) => {

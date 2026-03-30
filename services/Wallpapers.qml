@@ -48,13 +48,27 @@ Singleton {
     }
 
     function apply(path, darkMode = Appearance.m3colors.darkmode) {
-        if (!path || path.length === 0) return
+        const normalizedPath = FileUtils.trimFileProtocol(path || "")
+        if (normalizedPath.length === 0) return
         applyProc.exec([
             Directories.wallpaperSwitchScriptPath,
-            "--image", path,
+            "--image", normalizedPath,
             "--mode", (darkMode ? "dark" : "light")
         ])
         root.changed()
+    }
+
+    function reapplyCurrent(darkMode = Appearance.m3colors.darkmode) {
+        const currentWallpaperPath = FileUtils.trimFileProtocol(Config.options?.background?.wallpaperPath || "")
+        if (currentWallpaperPath.length > 0) {
+            root.apply(currentWallpaperPath, darkMode)
+            return
+        }
+        root.openFallbackPicker(darkMode)
+    }
+
+    function switchMode(darkMode) {
+        root.reapplyCurrent(darkMode)
     }
 
     Process {

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(fc-list)",
+      "Bash(grep -E \"^/home/kolby/caelestia-shell/modules/[^/]+$\")",
+      "Bash(journalctl --user -u quickshell.service -n 50 --no-pager)",
+      "Bash(journalctl --user -n 50 --no-pager)",
+      "Bash(grep:*)",
+      "Bash(hyprctl globalshortcuts:*)",
+      "Read(//run/user/1000/quickshell/by-id/**)",
+      "Bash(cat /run/user/1000/quickshell/by-id/*/log.qslog)",
+      "Bash(find /home/kolby/kshell -name *.qml -maxdepth 2)",
+      "Bash(ln -s ~/caelestia-shell /home/kolby/kshell/caelestia-shell)",
+      "Bash(ln -s ~/.config/dotfiles /home/kolby/kshell/dotfiles)",
+      "Bash(for dir:*)",
+      "Bash(do echo:*)",
+      "Read(//home/kolby/.config/dotfiles/**)",
+      "Bash(done)",
+      "Bash(find /home/kolby/kshell/dotfiles -name keybinds* -o -name keybind*)",
+      "Bash(find /home/kolby/kshell -name qmldir -o -name *.cmake)",
+      "Bash(ls /home/kolby/kshell/*.qml)",
+      "Bash(find /home/kolby/kshell -name CMakeLists.txt -o -name cmake -o -name *.pro)"
+    ]
+  }
+}

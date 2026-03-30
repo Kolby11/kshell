@@ -1,5 +1,4 @@
 import QtQuick
-import Quickshell
 import qs
 import qs.services
 import qs.modules.common
@@ -14,11 +13,7 @@ QuickToggleModel {
     icon: "contrast"
     
     mainAction: () => {
-        if (Appearance.m3colors.darkmode) {
-            Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "light", "--noswitch"]);
-        } else {
-            Quickshell.execDetached([Directories.wallpaperSwitchScriptPath, "--mode", "dark", "--noswitch"]);
-        }
+        Wallpapers.switchMode(!Appearance.m3colors.darkmode);
     }
 
     tooltipText: Translation.tr("Dark Mode")
