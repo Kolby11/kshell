@@ -31,6 +31,7 @@ AbstractQuickPanel {
             }
         }
         NightLight {}
+        ReadingMode {}
         GameMode {}
         IdleInhibitor {}
         EasyEffectsToggle {}

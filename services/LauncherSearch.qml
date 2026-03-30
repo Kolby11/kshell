@@ -109,7 +109,7 @@ Singleton {
         {
             action: "wallpaper",
             execute: () => {
-                GlobalStates.wallpaperSelectorOpen = true;
+                Quickshell.execDetached(["qs", "-p", Quickshell.shellPath(""), "ipc", "call", "wallpaperSelector", "toggle"]);
             }
         },
         {
@@ -137,10 +137,18 @@ Singleton {
         return StringUtils.stringListContainsSubstring(entry.toLowerCase(), unsafeKeywords);
     }
 
+    function shouldEvaluateMath() {
+        return /^\d/.test(root.query) || root.query.startsWith(Config.options.search.prefix.math);
+    }
+
     Timer {
         id: nonAppResultsTimer
         interval: Config.options.search.nonAppResultDelay
         onTriggered: {
+            if (!root.shouldEvaluateMath()) {
+                root.mathResult = "";
+                return;
+            }
             let expr = root.query;
             if (expr.startsWith(Config.options.search.prefix.math)) {
                 expr = expr.slice(Config.options.search.prefix.math.length);
@@ -227,7 +235,12 @@ Singleton {
         }
 
         ////////////////// Init ///////////////////
-        nonAppResultsTimer.restart();
+        if (root.shouldEvaluateMath()) {
+            nonAppResultsTimer.restart();
+        } else {
+            nonAppResultsTimer.stop();
+            root.mathResult = "";
+        }
         const mathResultObject = resultComp.createObject(null, {
             name: root.mathResult,
             verb: Translation.tr("Copy"),

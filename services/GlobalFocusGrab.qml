@@ -62,7 +62,10 @@ Singleton {
 
     HyprlandFocusGrab {
         id: grab
-        windows: root.dismissable.every(w => !w?.focusable) || root.dismissable.some(w => hasActive(w?.contentItem)) ? [...root.dismissable, ...root.persistent] : [...root.dismissable]
+        // Persistent windows like the bar should always be part of the focus
+        // region so the click that opens a dismissable window does not
+        // immediately count as an outside click and dismiss it again.
+        windows: [...root.dismissable, ...root.persistent]
         active: root.dismissable.length > 0
         onCleared: () => {
             root.dismiss();

@@ -32,6 +32,13 @@ RippleButton {
     property string itemClickActionName: entry?.verb ?? "Open"
     property string bigText: entry?.iconType === LauncherSearchResult.IconType.Text ? entry?.iconName ?? "" : ""
     property string materialSymbol: entry.iconType === LauncherSearchResult.IconType.Material ? entry?.iconName ?? "" : ""
+    property string resolvedSystemIconName: {
+        const raw = String(root.iconName || "");
+        const base = raw.split("?")[0];
+        if (!base || base.length === 0 || base.includes("image-missing"))
+            return "application-x-executable";
+        return base;
+    }
     property string cliphistRawString: entry?.rawValue ?? ""
     property bool blurImage: entry?.blurImage ?? false
     
@@ -153,7 +160,7 @@ RippleButton {
         Component {
             id: iconImageComponent
             IconImage {
-                source: Quickshell.iconPath(root.iconName, "image-missing")
+                source: Quickshell.iconPath(root.resolvedSystemIconName, "application-x-executable")
                 width: 35
                 height: 35
             }

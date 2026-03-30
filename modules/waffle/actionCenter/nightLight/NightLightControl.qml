@@ -110,6 +110,21 @@ Item {
                 Config.options.light.antiFlashbang.enable = checked;
             }
         }
+
+        SectionText {
+            text: Translation.tr("Reading Mode")
+        }
+
+        ToggleItem {
+            name: Translation.tr("Enable")
+            description: Translation.tr("Paper-like grayscale mode with simplified Hyprland styling")
+            iconName: "book-open"
+            checked: HyprlandReadingMode.enabled
+            onCheckedChanged: {
+                if (checked) HyprlandReadingMode.enable();
+                else HyprlandReadingMode.disable();
+            }
+        }
     }
 
     component IntensityEntry: RowLayout {

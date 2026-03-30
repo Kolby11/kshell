@@ -133,6 +133,39 @@ WindowDialog {
     }
 
     WindowDialogSectionHeader {
+        text: Translation.tr("Reading Mode")
+    }
+
+    WindowDialogSeparator {
+        Layout.topMargin: -22
+        Layout.leftMargin: 0
+        Layout.rightMargin: 0
+    }
+
+    Column {
+        Layout.topMargin: -16
+        Layout.fillWidth: true
+
+        ConfigSwitch {
+            anchors {
+                left: parent.left
+                right: parent.right
+            }
+            iconSize: Appearance.font.pixelSize.larger
+            buttonIcon: "auto_stories"
+            text: Translation.tr("Enable e-ink mode")
+            checked: HyprlandReadingMode.enabled
+            onCheckedChanged: {
+                if (checked) HyprlandReadingMode.enable()
+                else HyprlandReadingMode.disable()
+            }
+            StyledToolTip {
+                text: Translation.tr("Applies the paper-like reading shader, disables visual clutter, optionally forces light mode, and restores your previous state when turned off.")
+            }
+        }
+    }
+
+    WindowDialogSectionHeader {
         text: Translation.tr("Brightness")
     }
 

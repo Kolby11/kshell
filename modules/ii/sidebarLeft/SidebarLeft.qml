@@ -87,6 +87,14 @@ Scope { // Scope
         sourceComponent: PanelWindow { // Window
             id: panelWindow
             visible: GlobalStates.sidebarLeftOpen
+
+            Timer {
+                id: grabDelayTimer
+                interval: 100
+                onTriggered: {
+                    GlobalFocusGrab.addDismissable(panelWindow);
+                }
+            }
             
             property bool extend: false
             property real sidebarWidth: panelWindow.extend ? Appearance.sizes.sidebarWidthExtended : Appearance.sizes.sidebarWidth
@@ -116,8 +124,9 @@ Scope { // Scope
 
             onVisibleChanged: {
                 if (visible) {
-                    GlobalFocusGrab.addDismissable(panelWindow);
+                    grabDelayTimer.start();
                 } else {
+                    grabDelayTimer.stop();
                     GlobalFocusGrab.removeDismissable(panelWindow);
                 }
             }

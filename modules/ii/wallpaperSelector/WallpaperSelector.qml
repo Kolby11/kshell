@@ -40,10 +40,21 @@ Scope {
             implicitHeight: Appearance.sizes.wallpaperSelectorHeight
             implicitWidth: Appearance.sizes.wallpaperSelectorWidth
 
+            // Delay focus grab so the triggering key/action event can finish.
+            Timer {
+                id: grabDelayTimer
+                interval: 100
+                onTriggered: {
+                    GlobalFocusGrab.addDismissable(panelWindow);
+                    content.focusPicker();
+                }
+            }
+
             Component.onCompleted: {
-                GlobalFocusGrab.addDismissable(panelWindow);
+                grabDelayTimer.start();
             }
             Component.onDestruction: {
+                grabDelayTimer.stop();
                 GlobalFocusGrab.removeDismissable(panelWindow);
             }
             Connections {
@@ -53,7 +64,7 @@ Scope {
                 }
             }
 
-            WallpaperSelectorContent {
+            IlyamiroWallpaperPicker {
                 id: content
                 anchors {
                     fill: parent

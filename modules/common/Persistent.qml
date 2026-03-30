@@ -83,6 +83,16 @@ Singleton {
                 property bool inhibit: false
             }
 
+            property JsonObject light: JsonObject {
+                property JsonObject readingMode: JsonObject {
+                    property bool saved: false
+                    property bool previousDarkMode: true
+                    property string previousWallpaperPath: ""
+                    property string previousScreenShader: ""
+                    property list<var> brightnesses: []
+                }
+            }
+
             property JsonObject overlay: JsonObject {
                 property list<string> open: ["crosshair", "recorder", "volumeMixer", "resources"]
                 property JsonObject crosshair: JsonObject {

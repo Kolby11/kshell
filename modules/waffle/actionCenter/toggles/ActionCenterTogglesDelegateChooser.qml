@@ -123,6 +123,16 @@ DelegateChooser {
         }
     }
     DelegateChoice {
+        roleValue: "readingMode"
+        ActionCenterToggleButton {
+            toggleModel: ReadingModeToggle {}
+            icon: "book-open"
+            menu: Component {
+                NightLightControl {}
+            }
+        }
+    }
+    DelegateChoice {
         roleValue: "notifications"
         ActionCenterToggleButton {
             toggleModel: NotificationToggle {}

@@ -15,6 +15,14 @@ Scope {
         id: panelWindow
         visible: GlobalStates.sidebarRightOpen
 
+        Timer {
+            id: grabDelayTimer
+            interval: 100
+            onTriggered: {
+                GlobalFocusGrab.addDismissable(panelWindow);
+            }
+        }
+
         function hide() {
             GlobalStates.sidebarRightOpen = false;
         }
@@ -33,8 +41,9 @@ Scope {
 
         onVisibleChanged: {
             if (visible) {
-                GlobalFocusGrab.addDismissable(panelWindow);
+                grabDelayTimer.start();
             } else {
+                grabDelayTimer.stop();
                 GlobalFocusGrab.removeDismissable(panelWindow);
             }
         }
