@@ -59,29 +59,29 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| UPST-01 | Unmapped | Pending |
-| UPST-02 | Unmapped | Pending |
-| UPST-03 | Unmapped | Pending |
-| ARCH-01 | Unmapped | Pending |
-| ARCH-02 | Unmapped | Pending |
-| ARCH-03 | Unmapped | Pending |
-| LAUN-01 | Unmapped | Pending |
-| LAUN-02 | Unmapped | Pending |
-| LAUN-03 | Unmapped | Pending |
-| LAUN-04 | Unmapped | Pending |
-| LAUN-05 | Unmapped | Pending |
-| OVER-01 | Unmapped | Pending |
-| OVER-02 | Unmapped | Pending |
-| OVER-03 | Unmapped | Pending |
-| OVER-04 | Unmapped | Pending |
-| OVER-05 | Unmapped | Pending |
-| VALD-01 | Unmapped | Pending |
-| VALD-02 | Unmapped | Pending |
+| UPST-01 | Phase 1 | Pending |
+| UPST-02 | Phase 1 | Pending |
+| UPST-03 | Phase 1 | Pending |
+| ARCH-01 | Phase 4 | Pending |
+| ARCH-02 | Phase 1 | Pending |
+| ARCH-03 | Phase 1 | Pending |
+| LAUN-01 | Phase 2 | Pending |
+| LAUN-02 | Phase 2 | Pending |
+| LAUN-03 | Phase 2 | Pending |
+| LAUN-04 | Phase 2 | Pending |
+| LAUN-05 | Phase 2 | Pending |
+| OVER-01 | Phase 3 | Pending |
+| OVER-02 | Phase 3 | Pending |
+| OVER-03 | Phase 3 | Pending |
+| OVER-04 | Phase 3 | Pending |
+| OVER-05 | Phase 3 | Pending |
+| VALD-01 | Phase 4 | Pending |
+| VALD-02 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 18 total
-- Mapped to phases: 0
-- Unmapped: 18 ⚠️
+- Mapped to phases: 18
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-05-04*
