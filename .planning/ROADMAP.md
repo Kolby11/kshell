@@ -28,7 +28,8 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. Maintainer can track the real Illogical Impulse repository as `upstream` while keeping this fork as `origin`.
   2. Maintainer can follow a documented update workflow to fetch and integrate upstream changes without guesswork.
   3. Custom launcher and overlay code live in explicit module boundaries, and shared upstream files stay limited to thin wiring or adapter edits.
-**Plans**: TBD
+**Plans**:
+  - 01-01: Upstream-Safe Foundation — Wave 1, covers UPST-01, UPST-02, UPST-03, ARCH-02, ARCH-03
 
 ### Phase 2: Launcher Completion
 **Goal**: Users can rely on a Caelestia-inspired launcher that feels native inside the Illogical Impulse shell.
@@ -81,7 +82,7 @@ Phases execute in numeric order: 1 → 1.1 → 2 → 2.1 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Upstream-Safe Foundation | 0/TBD | Not started | - |
+| 1. Upstream-Safe Foundation | 0/1 | Planned | - |
 | 2. Launcher Completion | 0/TBD | Not started | - |
 | 3. Top Overlay V1 | 0/TBD | Not started | - |
 | 4. Native-Fit Validation | 0/TBD | Not started | - |
