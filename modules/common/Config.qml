@@ -78,7 +78,12 @@ Singleton {
         JsonAdapter {
             id: configOptionsJsonAdapter
 
-            property string panelFamily: "ii" // "ii", "waffle"
+            property string panelFamily: "ii" // "ii", "waffle", "vivid"
+
+            property JsonObject vivid: JsonObject {
+                property real cornerRadius: 22
+                property real backgroundOpacity: 0.25
+            }
 
             property JsonObject policies: JsonObject {
                 property int ai: 1 // 0: No | 1: Yes | 2: Local
